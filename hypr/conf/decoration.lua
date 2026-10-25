@@ -10,6 +10,7 @@ hl.config({
             size             = 1,
             passes           = 4,
             vibrancy = 0.1696,
+            brightness = 0.8,
             new_optimizations = true,
             ignore_opacity   = true,
             xray             = true,

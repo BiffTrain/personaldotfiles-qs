@@ -46,9 +46,11 @@ hl.bind("SUPER + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 hl.bind("SUPER + semicolon", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher /emo"))
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd(ipc .. "bar-toggle topbar"))
 hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd(ipc .. " panel-toggle wallpaper"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(ipc .. "wallpaper-random"))
 hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"))
 
-hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("~/.config/ml4w/scripts/wlogout.sh"))
+--hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("~/.config/ml4w/scripts/wlogout.sh"))
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("quickshell -p ~/.config/qs/shell.qml"))
 
 -- System configuration
 hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("systemctl suspend"), { locked = true })
@@ -164,4 +166,4 @@ hl.bind("code:259", hl.dsp.exec_cmd("hyprlock"), { locked = true })
 
 hl.bind("code:238", hl.dsp.exec_cmd("brightnessctl -d smc::kbd_backlight s +10"), { locked = true, repeating = true })
 hl.bind("code:237", hl.dsp.exec_cmd("brightnessctl -d smc::kbd_backlight s 10-"), { locked = true, repeating = true })
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("~/.config/ml4w/scripts/wlogout.sh"), { locked = true })
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("quickshell -p ~/.config/qs/shell.qml"), { locked = true })
