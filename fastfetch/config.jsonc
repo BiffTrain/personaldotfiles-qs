@@ -65,7 +65,7 @@
         {
             "key": "{#32} package {#keys}",
             "type": "packages",
-            "format": "{} (pacman)  ",
+            "format": "{pacman} (pacman)  ",
         },
         {
             "key": "{#33} memory  {#keys}",
