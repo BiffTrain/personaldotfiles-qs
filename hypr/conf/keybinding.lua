@@ -12,7 +12,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("~/.config/ml4w/settings/filemanager.
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("~/.config/ml4w/settings/calculator.sh"))
 hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("flatpak run net.nokyan.Resources"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("~/.config/ml4w/settings/screensaver.sh"))
-hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("~/.config/ml4w/settings/tclock.sh"))
+hl.bind(mainMod .. " + CTRL + T", hl.dsp.exec_cmd("~/.config/ml4w/settings/tclock.sh"))
 
 -- Windows
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
