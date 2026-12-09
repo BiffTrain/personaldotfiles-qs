@@ -1,0 +1,83 @@
+
+/* =================================
+ *   THUNAR - TRANSPARENT GTK THEME
+ *   ================================= */
+
+/* Main window */
+.thunar {
+    background: rgba(255, 255, 255, 1);
+    background-color: transparent;
+}
+
+/* Main folder area - icon view and list view */
+.thunar .standard-view,
+.thunar .standard-view.frame,
+.thunar .standard-view.frame widget.view,
+.thunar .standard-view.frame treeview.view,
+.thunar .view {
+    background-color: rgba(25, 25, 35, 0.3);
+    background-image: none;
+}
+
+/* Folder area containers */
+.thunar notebook,
+.thunar notebook stack,
+.thunar scrolledwindow,
+.thunar viewport {
+    background-color: rgba(25, 25, 35, 0);
+    background-image: none;
+}
+
+/* Top menu bar */
+.thunar menubar,
+.thunar toolbar,
+.thunar headerbar {
+    background-color: rgba(25, 25, 35, 0.3);
+    background-image: none;
+    box-shadow: none;
+}
+
+.thunar menubar > menuitem{
+    background-color: rgba(25, 25, 35, 0);
+}
+
+/* Context menus */
+menu,
+.menu,
+.context-menu,
+.thunar menu {
+    background-color: rgba(25, 25, 35, 0.65);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Context menu items */
+menu menuitem {
+    background-color: transparent;
+    background-image: none;
+}
+
+/* Sidebar */
+.thunar placessidebar,
+.thunar placessidebar row {
+    background-color: rgba(25, 25, 35, 0.4);
+    background-image: none;
+}
+
+/* Path/location bar */
+.thunar entry,
+.thunar pathbar {
+    background-color: rgba(25, 25, 35, 0.25);
+    background-image: none;
+}
+
+/* Selection */
+.thunar .view:selected,
+.thunar treeview.view:selected {
+    background-color: rgba(120, 120, 160, 1);
+}
+
+/* Context menu hover */
+menu menuitem:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}

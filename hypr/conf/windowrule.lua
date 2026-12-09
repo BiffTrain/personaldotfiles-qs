@@ -170,17 +170,17 @@ hl.window_rule({
 })
 
 -- Transparency rules
-hl.window_rule({
+--[[hl.window_rule({
     name  = "thunar-opacity-1",
     match = { class = "(.*Thunar.*)" },
     opacity = 0.75,
 })
-
 hl.window_rule({
     name  = "thunar-opacity-2",
     match = { class = "(.*thunar.*)" },
     opacity = 0.75,
 })
+--]]
 
 hl.window_rule({
     name  = "vesktop-opacity",
