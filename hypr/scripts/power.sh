@@ -40,8 +40,8 @@ if [[ "$1" == "exit" ]]; then
   echo ":: Exit"
   terminate_clients
   sleep 0.5
-  hyprctl dispatch exit
-  sleep 2
+ hyprctl dispatch 'hl.dsp.exit()'
+ sleep 2
 fi
 
 if [[ "$1" == "lock" ]]; then
