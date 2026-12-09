@@ -43,10 +43,16 @@
             "text": "uptime -p | sed -E 's/up //; s/ days?/d/g; s/ hours?/h/g; s/ minutes?/m/g'",
             "format": "{>22}  │"
         },
-        {
+/*        {
             "type": "shell",
             "key": "│  Shell        ",
             "format": "{pretty-name>22}  │"
+        }, */
+        {
+    "type": "command",
+    "key": "│  Shell        ",
+    "text": "echo 'fihh'",
+    "format": "{>22}  │"
         },
         {
             "type": "command",
