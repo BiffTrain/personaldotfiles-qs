@@ -105,17 +105,6 @@ ShellRoot {
         }
     }
 
-    Timer {
-        interval: 1500
-        repeat: true
-        running: true
-
-        onTriggered: {
-            if (!wallpaperProc.running)
-                wallpaperProc.running = true
-        }
-    }
-
     function closeMenu(command) {
         if (closing)
             return
@@ -226,7 +215,7 @@ ShellRoot {
                 source: root.wallpaperPath
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
-                cache: false
+                cache: true
                 visible: source.toString() !== ""
             }
 
@@ -235,7 +224,7 @@ ShellRoot {
                 source: wallpaper
                 blurEnabled: true
                 blur: root.blurAmount
-                blurMax: 64
+                blurMax: 32
             }
 
             // Floating particles use Matugen's active color palette.
