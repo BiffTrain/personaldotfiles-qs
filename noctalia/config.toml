@@ -5,23 +5,23 @@ enable_overdrive = true
 order = [ "topbar" ]
 
     [bar.topbar]
-    background_opacity = 0.61999998614192009
+    background_opacity = 0.4999999888241291
     border = "tertiary"
     capsule = true
     capsule_fill = "on_primary"
     capsule_foreground = "primary"
     capsule_padding = 5.0
-    capsule_thickness = 0.63999998942017555
-    center = []
+    capsule_thickness = 0.6399999894201756
+    center = [ "audio_visualizer" ]
     contact_shadow = true
-    end = [ "media", "tray", "bluetooth", "network", "notifications", "caffeine", "volume", "session", "clock", "cat" ]
-    font_scale = 0.69999999180436134
+    end = [ "media", "tray", "bluetooth", "network", "notifications", "volume", "caffeine", "session", "clock", "cat" ]
+    font_scale = 0.6999999918043613
     margin_edge = 3
     margin_ends = 10
     padding = 15
     panel_overlap = 0
     radius = 80
-    scale = 1.4000000134110451
+    scale = 1.400000013411045
     start = [ "workspaces", "battery" ]
     thickness = 46
 
@@ -36,6 +36,9 @@ width = 850
 [desktop_widgets]
 enabled = false
 
+[dock]
+background_opacity = 0.5399999879300594
+
 [hooks]
 wallpaper_changed = "/home/elhobo/dotfiles/hypr/scripts/wallpaper.sh \"$NOCTALIA_WALLPAPER_PATH\""
 
@@ -43,7 +46,7 @@ wallpaper_changed = "/home/elhobo/dotfiles/hypr/scripts/wallpaper.sh \"$NOCTALIA
 address = "Millbrae, US"
 
 [lockscreen]
-edge_smoothness = 0.63999998569488525
+edge_smoothness = 0.6399999856948853
 enabled = false
 transition_duration = 2000
 
@@ -69,7 +72,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -90,7 +93,7 @@ scale = 1.0500000081956387
 width = 400
 
 [osd]
-background_opacity = 0.15999999642372131
+background_opacity = 0.1599999964237213
 
 [plugins]
 enabled = [ "noctalia/bongocat" ]
@@ -104,11 +107,13 @@ settings_window_translucent = true
 telemetry_enabled = true
 
     [shell.animation]
+    enabled = true
     speed = 0.5000000074505806
 
     [shell.launcher]
     pinned = [ "vesktop", "zen" ]
     show_app_actions = true
+    width = 680
 
         [shell.launcher.providers.calculator]
         prefix = "calc"
@@ -119,6 +124,7 @@ telemetry_enabled = true
     [shell.panel]
     clipboard_position = "center_left"
     floating_layer = "top"
+    launcher_placement = "attached"
     list_item_background = true
     open_near_click_clipboard = true
     open_near_click_control_center = true
@@ -135,38 +141,46 @@ telemetry_enabled = true
 
 [theme]
 builtin = "Noctalia"
+community_palette = "Rosey AMOLED"
 mode = "dark"
 source = "wallpaper"
+wallpaper_scheme = "m3-content"
 
 [wallpaper]
 directory = "/home/elhobo/wallpaper"
 
     [wallpaper.default]
-    path = "/home/elhobo/wallpaper/wallhaven-72kjz9.jpg"
+    path = "/home/elhobo/wallpaper/d_frame_000120.png"
 
     [wallpaper.last]
-    path = "/home/elhobo/wallpaper/wallhaven-72kjz9.jpg"
+    path = "/home/elhobo/wallpaper/d_frame_000120.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/elhobo/wallpaper/wallhaven-72kjz9.jpg"
+    path = "/home/elhobo/wallpaper/d_frame_000120.png"
 
 [weather]
 refresh_minutes = 60
 
+[widget.audio_visualizer]
+bands = 10
+centered = false
+color_2 = "hover"
+width = 100
+
 [widget.cat]
-font_scale = 1.8100000000000001
-scale = 1.1000000000000001
+font_scale = 1.81
+input_devices = [ "/dev/input/by-path/*" ]
+scale = 1.1
 type = "noctalia/bongocat:cat"
 
 [widget.clock]
 format = "{:%h %d | %H:%M:%S}"
-
 
 [widget.media]
 album_art_only = true
 rotate_album_art = true
 
 [widget.session.actions]
-left = "exec ~/dotfiles/ml4w/scripts/wlogout.sh"
+left = "exec quickshell -p ~/dotfiles/qs/shell.qml"
 middle = "none"
 right = "caffeine-toggle"
