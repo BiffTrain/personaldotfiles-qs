@@ -38,7 +38,7 @@ if status is-interactive
     # -----------------------------------------------------
     alias update='paru -Syu && flatpak update'
     alias weblogfetch='nmcli device show | grep IP4.DNS'
-    alias retarded-ass-motherfucker-you-should-kill-yourself-NOW='reboot'
+    alias retarded-ass-motherfucker-you-should-reset-character-NOW='reboot'
     alias keybindconf='$EDITOR ~/.config/hypr/conf/keybinding.lua'
 
 end
