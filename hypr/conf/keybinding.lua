@@ -48,6 +48,8 @@ hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd(ipc .. "bar-toggle topbar"))
 hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd(ipc .. " panel-toggle wallpaper"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(ipc .. "wallpaper-random"))
 hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"))
+hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd(ipc .. ' plugin amirfarzamnia/autoclicker:service all toggle "-i 50"'))
+
 
 --hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("~/.config/ml4w/scripts/wlogout.sh"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("quickshell -p ~/.config/qs/shell.qml"))
