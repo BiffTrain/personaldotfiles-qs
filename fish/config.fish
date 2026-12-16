@@ -30,6 +30,7 @@ if status is-interactive
     alias chw='cliphist wipe'
     alias hy='start-hyprland'
     alias tclock='tclock -c blue'
+    alias pipes.sh='pipes.sh -p 10 -t 3 -R -K'
     alias clock='tclock'
     alias cl='tclock'
     alias e='exit'
