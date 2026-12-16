@@ -50,7 +50,6 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(ipc .. "wallpaper-random"))
 hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"))
 hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd(ipc .. ' plugin amirfarzamnia/autoclicker:service all toggle "-i 50"'))
 
-
 --hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("~/.config/ml4w/scripts/wlogout.sh"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("quickshell -p ~/.config/qs/shell.qml"))
 
@@ -76,41 +75,88 @@ hl.bind(mainMod .. " + SHIFT + A", function()
 	})
 end)
 
-hl.bind("PRINT", hl.dsp.exec_cmd(HYPRSCRIPTS .. "/screenshot.sh"))
+hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("hyprshade toggle blue-light-filter"), { locked = true })
 
 --gamemode
-hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(ipc .. " powerProfile toggleNoctaliaPerformance"))
+--hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(ipc .. " powerProfile toggleNoctaliaPerformance"))
 
 hl.bind(mainMod .. " + SHIFT + G", function()
-	local game_mode = (hl.get_config("animations.enabled") == false)
+local game_mode = (hl.get_config("animations.enabled") == false)
 
-	if game_mode then
-		hl.exec_cmd("hyprctl reload")
-		return
-	end
+local wallpaper_file = os.getenv("HOME") .. "/.config/hypr/cache/wallpaper"
 
-	hl.config({
-		general = {
-			gaps_in = 3,
-			gaps_out = 3, -- Disable gaps
-			border_size = 0,
-		},
+local function shell_quote(str)
+return "'" .. str:gsub("'", "'\\''") .. "'"
+end
 
-		animations = {
-			enabled = false, -- Disable animations
-		},
+if game_mode then
+	-- EXIT GAMEMODE
+	local file = io.open(wallpaper_file, "r")
 
-		-- Disable blur, shadow and window rounding
-		decoration = {
-			shadow = { enabled = false },
-			blur = { enabled = false },
-			rounding = 0,
-		},
-	})
-end)
+	if file then
+		local wallpaper = file:read("*a")
+		file:close()
+
+		wallpaper = wallpaper:gsub("%s+$", "")
+
+		if wallpaper ~= "" then
+			hl.exec_cmd("noctalia msg wallpaper-set " .. shell_quote(wallpaper))
+			end
+
+			os.remove(wallpaper_file)
+			end
+
+			hl.exec_cmd("hyprctl reload")
+			return
+			end
+
+			-- ENTER GAMEMODE
+			os.execute("mkdir -p " .. shell_quote(os.getenv("HOME") .. "/.config/hypr/cache"))
+
+			local handle = io.popen("noctalia msg wallpaper-get 2>/dev/null")
+			if not handle then return end
+
+				local wallpaper = handle:read("*a")
+				handle:close()
+
+				wallpaper = wallpaper:gsub("%s+$", "")
+
+				if wallpaper == "" then return end
+
+					-- Save wallpaper path
+					local file = io.open(wallpaper_file, "w")
+					if file then
+						file:write(wallpaper)
+						file:close()
+						end
+
+						print("Saved wallpaper: " .. wallpaper)
+
+						-- Set wallpaper to black
+						hl.exec_cmd("noctalia msg wallpaper-set color:#000000")
+
+						-- Apply gamemode settings
+						hl.config({
+							general = {
+								gaps_in = 3,
+								gaps_out = 3,
+								border_size = 0,
+							},
+
+							animations = {
+								enabled = false,
+							},
+
+							decoration = {
+								shadow = { enabled = false },
+								blur = { enabled = false },
+								rounding = 0,
+							},
+						})
+						end)
 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.local/share/quickshell-lockscreen/lock.sh"))
 
