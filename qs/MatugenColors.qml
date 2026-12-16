@@ -2,12 +2,12 @@
 import QtQuick
 
 QtObject {
-    readonly property color primary: "#b2c5ff"
-    readonly property color secondary: "#c0c6dd"
-    readonly property color tertiary: "#e1bbdc"
+    readonly property color primary: "#aec6ff"
+    readonly property color secondary: "#bfc6dc"
+    readonly property color tertiary: "#debcdf"
 
-    readonly property color surface: "#121318"
-    readonly property color surfaceLow: "#1a1b21"
-    readonly property color surfaceText: "#e3e2e9"
-    readonly property color outline: "#45464f"
+    readonly property color surface: "#111318"
+    readonly property color surfaceLow: "#1a1b20"
+    readonly property color surfaceText: "#e2e2e9"
+    readonly property color outline: "#44474f"
 }

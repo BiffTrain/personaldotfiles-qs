@@ -95,6 +95,7 @@ end
 if game_mode then
 	-- EXIT GAMEMODE
 	local file = io.open(wallpaper_file, "r")
+	    hl.exec_cmd("noctalia msg config-set shell.animation.enabled true")
 
 	if file then
 		local wallpaper = file:read("*a")
@@ -135,8 +136,9 @@ if game_mode then
 
 						print("Saved wallpaper: " .. wallpaper)
 
-						-- Set wallpaper to black
+						-- Set wallpaper to black and disable anim
 						hl.exec_cmd("noctalia msg wallpaper-set color:#000000")
+						hl.exec_cmd("noctalia msg config-set shell.animation.enabled false")
 
 						-- Apply gamemode settings
 						hl.config({
